@@ -1,0 +1,56 @@
+from exercicios.exercicio19.crud import *
+
+
+def exibir_menu():
+    print("\n" + "=" * 30)
+    print("        SISTEMA DE CADASTRO")
+    print("=" * 30)
+    print("1 - Cadastrar pessoa")
+    print("2 - Listar pessoas")
+    print("3 - Atualizar pessoa")
+    print("4 - Excluir pessoa")
+    print("5 - Busca por nome")
+    print("0 - Sair")
+    print("=" * 30)
+
+def main():
+
+    if not criar_banco():
+        print("Algum problema aconteceu ao criar banco")
+        raise SystemExit
+    while True:
+        exibir_menu()
+        opcao = input("Escolha uma opção: ").strip()
+
+        match opcao:
+            case "1": # Cadastrar pessoa
+                if not cadastrar_pessoa():
+                    print("\n[ERRO] Não foi possivel cadastrar a pessoa")
+
+            case "2": # Listar pessoa
+                if not listar_pessoa():
+                    print("\n[ERRO] Não foi possivel mostrar a listagem")
+
+            case "3": # Atualizar pessoa
+                if not atualizar_pessoa():
+                    print("\n[ERRO] Não foi possivel atualizar o cadastro")
+
+            case "4": # Excluir pessoa
+                if not excluir_pessoa():
+                    print("\n[ERRO] Não foi possivel excluir a pessoa")
+
+            case "5": # Busca por nome
+                if not buscar_pessoa_por_nome():
+                    print("\n[ERRO] Não foi possivel buscar os dados")
+
+            case "0": # Sair
+                print("\nEncerrando o sistema...")
+                break
+
+            case _:
+                print("\n[ERRO] Opção invalida! Escolha um valor entre 0 e 5!")
+
+        input("Pressione ENTER para continuar...")
+
+if __name__ == "__main__":
+    main()

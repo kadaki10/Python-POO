@@ -25,23 +25,23 @@ def main():
         match opcao:
             case "1": # Cadastrar pessoa
                 if not cadastrar_pessoa():
-                    print("\n[ERRO] Não foi possivel cadastrar a pessoa")
+                    print("[ERRO] Não foi possivel cadastrar a pessoa")
 
             case "2": # Listar pessoa
                 if not listar_pessoa():
-                    print("\n[ERRO] Não foi possivel mostrar a listagem")
+                    print("[ERRO] Não foi possivel mostrar a listagem")
 
             case "3": # Atualizar pessoa
                 if not atualizar_pessoa():
-                    print("\n[ERRO] Não foi possivel atualizar o cadastro")
+                    print("[ERRO] Não foi possivel atualizar o cadastro")
 
             case "4": # Excluir pessoa
                 if not excluir_pessoa():
-                    print("\n[ERRO] Não foi possivel excluir a pessoa")
+                    print("[ERRO] Não foi possivel excluir a pessoa")
 
             case "5": # Busca por nome
                 if not buscar_pessoa_por_nome():
-                    print("\n[ERRO] Não foi possivel buscar os dados")
+                    print("[ERRO] Não foi possivel buscar os dados")
 
             case "0": # Sair
                 print("\nEncerrando o sistema...")

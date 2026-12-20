@@ -101,9 +101,9 @@ def excluir_pessoa() -> bool:
 
     print(f"--- EXCLUSÃO DE PESSOAS ---")
 
-    listar_pessoas()
+    listar_pessoa()
 
-    entrada_cod = input(f"Informe o código da pessoa e excluir: ").strip()
+    entrada_cod = input(f"Informe o código da pessoa a excluir: ").strip()
     if not entrada_cod.isdigit():
         print("[ERRO] Código invalido")
         return False
@@ -136,6 +136,7 @@ def excluir_pessoa() -> bool:
 
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha ao excluir: {erro}")
+        return False
 
 
 

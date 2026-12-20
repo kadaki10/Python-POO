@@ -98,7 +98,45 @@ def atualizar_pessoa() -> bool:
 
 
 def excluir_pessoa() -> bool:
-    pass
+
+    print(f"--- EXCLUSÃO DE PESSOAS ---")
+
+    listar_pessoas()
+
+    entrada_cod = input(f"Informe o código da pessoa e excluir: ").strip()
+    if not entrada_cod.isdigit():
+        print("[ERRO] Código invalido")
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+            cur.execute("SELECT nome, altura FROM pessoas WHERE cod = ?;", (vcod,))
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f"[ERRO] Pessoa com código {vcod} não encontrada.")
+                return False
+
+            vnome, valtura = pessoa
+
+            print(f"\n Encontrei o registro {vnome} com {valtura:.2f} m de altura.")
+
+            conf = input("Tem certeza que deseja excluir? [S/N] ")
+
+            if conf != "S":
+                print("[AVISO] Exclusão foi cancelada")
+                return True
+
+            cur.execute("DELETE FROM pessoas WHERE cod = ?;", (vcod,))
+            print(f"[AVISO] Acabei de excluir os dados de {vnome}")
+            return True
+
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha ao excluir: {erro}")
+
 
 
 def buscar_pessoa_por_nome() -> bool:

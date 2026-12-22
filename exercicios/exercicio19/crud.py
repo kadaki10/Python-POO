@@ -63,7 +63,7 @@ def cadastrar_pessoa() -> bool:
 
 
 
-def listar_pessoa() -> bool:
+def listar_pessoas() -> bool:
     try:
         with sqlite3.connect(NOME_BANCO) as db:
             cur = db.cursor()
@@ -94,14 +94,27 @@ def listar_pessoa() -> bool:
 
 
 def atualizar_pessoa() -> bool:
-    pass
+    print(" --- ATUALIZAR DADOS CADASTRAIS --- ")
+
+    listar_pessoas()
+
+    entrada_cod = input("Informe o código da pessoa a ser alterada:").strip()
+    if not entrada_cod.isdigit():
+        print("[ERRO] Código invalido")
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with
+
 
 
 def excluir_pessoa() -> bool:
 
     print(f"--- EXCLUSÃO DE PESSOAS ---")
 
-    listar_pessoa()
+    listar_pessoas()
 
     entrada_cod = input(f"Informe o código da pessoa a excluir: ").strip()
     if not entrada_cod.isdigit():
